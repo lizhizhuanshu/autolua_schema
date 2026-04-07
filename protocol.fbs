@@ -1,0 +1,20 @@
+// Note: This schema only defines Payload structures.
+// Frame header (Magic, Version, Type, PayloadLen, Sequence) is handled at transport layer.
+
+namespace autolua.protocol;
+
+
+// ============================================================================
+// 消息格式（二进制帧）
+// ============================================================================
+//
+// | 字段        | 长度     | 说明                       |
+// |-------------|----------|----------------------------|
+// | Magic       | 2 bytes  | 固定 0xAB 0xCD，校验帧头 |
+// | Version     | 1 byte   | 协议版本，当前 0x01      |
+// | Type        | 1 byte   | 消息类型（见下表）       |
+// | Payload Len | 4 bytes  | Payload 长度（小端）     |
+// | Sequence    | 4 bytes  | 请求序号，响应时原样返回 |
+// | Payload     | N bytes  | 业务数据（见各消息定义）   |
+//
+// 类型编码规则：响应类型 = 请求类型 | 0x80
